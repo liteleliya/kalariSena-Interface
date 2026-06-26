@@ -1,0 +1,15 @@
+{
+  "texts": [
+    "एक व्यक्ति धीरे-धीरे आगे चलता है।",
+    "वह व्यक्ति दौड़ना शुरू करता है और फिर रुक जाता है।"
+  ],
+  "durations": [3.5, 4.5],
+  "num_samples": 1,
+  "seed": 42,
+  "diffusion_steps": 100,
+  "cfg": {
+    "enabled": true,
+    "text_weight": 2.0,
+    "constraint_weight": 2.0
+  }
+}

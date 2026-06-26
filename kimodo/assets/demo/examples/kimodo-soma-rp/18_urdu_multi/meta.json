@@ -1,0 +1,15 @@
+{
+  "texts": [
+    "ایک شخص آہستہ آہستہ آگے چلتا ہے۔",
+    "وہ شخص رکتا ہے اور پھر جھکتا ہے۔"
+  ],
+  "durations": [3.5, 4.0],
+  "num_samples": 1,
+  "seed": 42,
+  "diffusion_steps": 100,
+  "cfg": {
+    "enabled": true,
+    "text_weight": 2.0,
+    "constraint_weight": 2.0
+  }
+}

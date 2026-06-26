@@ -1,0 +1,12 @@
+{
+  "text": "ಒಬ್ಬ ವ್ಯಕ್ತಿ ಮುಂದೆ ನಡೆಯುತ್ತಾ ಕೈ ಬೀಸುತ್ತಿದ್ದಾರೆ.",
+  "duration": 5.0,
+  "num_samples": 1,
+  "seed": 42,
+  "diffusion_steps": 100,
+  "cfg": {
+    "enabled": true,
+    "text_weight": 2.0,
+    "constraint_weight": 2.0
+  }
+}

@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
+import base64
 import os
 import shutil
 import threading
@@ -26,7 +27,7 @@ from kimodo.viz.viser_utils import (
     FullbodyKeyframeSet,
     RootKeyframe2DSet,
 )
-from viser.theme import TitlebarButton, TitlebarConfig
+from viser.theme import TitlebarButton, TitlebarConfig, TitlebarImage
 
 from . import generation, ui
 from .config import (
@@ -667,9 +668,19 @@ class Demo:
                 href="https://github.com/nv-tlabs/kimodo",
             ),
         )
+        # Load PragyaVLA logo (place pragyavla_logo.png in kimodo/assets/demo/)
+        logo_path = DEMO_ASSETS_ROOT / "pragyavla_logo.png"
         image = None
-        titlebar_theme = TitlebarConfig(buttons=buttons, image=image, title_text="Motion Generator")
-        client.gui.set_panel_label("Kimodo")
+        if logo_path.exists():
+            logo_b64 = base64.standard_b64encode(logo_path.read_bytes()).decode("ascii")
+            image = TitlebarImage(
+                image_url_light=f"data:image/png;base64,{logo_b64}",
+                image_url_dark=f"data:image/png;base64,{logo_b64}",
+                image_alt="PragyaVLA",
+                href="https://huggingface.co/spaces/mrdetective/PragyaVLA",
+            )
+        titlebar_theme = TitlebarConfig(buttons=buttons, image=image, title_text="PragyaVLA")
+        client.gui.set_panel_label("PragyaVLA")
         client.gui.configure_theme(
             titlebar_content=titlebar_theme,
             control_layout="floating",  # "floating",  # ['floating', 'collapsible', 'fixed']
