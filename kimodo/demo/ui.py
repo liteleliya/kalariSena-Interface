@@ -234,7 +234,7 @@ def create_gui(
                 options=version_options,
                 initial_value=initial_version,
             )
-            gui_version_selector.visible = len(models_for_pair) > 1
+            gui_version_selector.visible = False  # commented out: not needed
             gui_model_display = client.gui.add_markdown(
                 content=f"**Model:** {initial_version}",
             )
@@ -365,7 +365,7 @@ def create_gui(
                 visible="soma" in (model_name or ""),
             )
 
-            with client.gui.add_folder("Model Parameters", expand_by_default=False):
+            with client.gui.add_folder("Model Parameters", expand_by_default=False, visible=False):  # commented out: not needed
                 gui_seed = client.gui.add_number("Seed", initial_value=42)
 
                 with client.gui.add_folder("Diffusion", expand_by_default=False):
@@ -413,7 +413,7 @@ def create_gui(
                         visible=True,
                     )
 
-            with client.gui.add_folder("Post Processing", expand_by_default=False):
+            with client.gui.add_folder("Post Processing", expand_by_default=False, visible=False):  # commented out: not needed
                 _model_name = model_name or ""
                 _postprocess_visible = "g1" not in _model_name
                 gui_postprocess_checkbox = client.gui.add_checkbox(
@@ -447,7 +447,7 @@ def create_gui(
                 )
 
             gui_generate_button = client.gui.add_button("Generate", color="green")
-        with client.gui.add_folder("Constraints", expand_by_default=False):
+        with client.gui.add_folder("Constraints", expand_by_default=False, visible=False):  # commented out: not needed
             gui_gizmo_space_dropdown = client.gui.add_dropdown(
                 "Gizmo space",
                 ("Local", "World"),
@@ -1224,7 +1224,7 @@ def create_gui(
                         color="red",
                     )
 
-        with client.gui.add_folder("Exports", expand_by_default=False):
+        with client.gui.add_folder("Exports", expand_by_default=False, visible=False):  # commented out: not needed
             with client.gui.add_folder("Screenshot", expand_by_default=False, visible=not HF_MODE):
                 gui_screenshot_path_text = client.gui.add_text(
                     "Save Path",
