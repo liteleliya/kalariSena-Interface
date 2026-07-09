@@ -236,7 +236,7 @@ def create_gui(
             )
             gui_version_selector.visible = False  # commented out: not needed
             gui_model_display = client.gui.add_markdown(
-                content=f"**Model:** {initial_version}",
+                content="**Model:** PragyaVLA",
             )
             gui_load_model_button = client.gui.add_button(
                 "Load model",
@@ -276,7 +276,7 @@ def create_gui(
                         info.display_name if info.display_name in self._version.options else self._version.options[0]
                     )
                     self._version.visible = len(models) > 1
-                    self._display.content = f"**Model:** {self._version.value}"
+                    self._display.content = "**Model:** PragyaVLA"
 
             gui_model_selector = ModelSelectorHandle()
 
@@ -362,7 +362,7 @@ def create_gui(
             gui_use_soma_layer_checkbox = client.gui.add_checkbox(
                 "SOMA layer",
                 initial_value=False,
-                visible="soma" in (model_name or ""),
+                visible=False,  # commented out: not needed
             )
 
             with client.gui.add_folder("Model Parameters", expand_by_default=False, visible=False):  # commented out: not needed
@@ -1802,14 +1802,14 @@ def create_gui(
             gui_version_selector.options = [m.display_name for m in models]
             gui_version_selector.value = models[0].display_name
             gui_version_selector.visible = len(models) > 1
-            gui_model_display.content = f"**Model:** {models[0].display_name}"
+            gui_model_display.content = "**Model:** PragyaVLA"
 
         def _update_visibility_for_loaded_model(loaded_model_name: str) -> None:
             """Update model-specific controls from the currently loaded model only."""
             if not loaded_model_name:
                 return
             _update_motion_export_dropdown(loaded_model_name)
-            gui_use_soma_layer_checkbox.visible = "soma" in loaded_model_name
+            gui_use_soma_layer_checkbox.visible = False  # commented out: not needed
             _is_g1 = "g1" in loaded_model_name
             gui_real_robot_rotations_checkbox.visible = _is_g1
             gui_postprocess_checkbox.visible = not _is_g1
@@ -1883,7 +1883,7 @@ def create_gui(
                 return
             info = get_model_info(gui_model_selector.value)
             if info is not None:
-                gui_model_display.content = f"**Model:** {info.display_name}"
+                gui_model_display.content = "**Model:** PragyaVLA"
 
         @gui_use_soma_layer_checkbox.on_update
         def _(event: viser.GuiEvent) -> None:
@@ -2967,7 +2967,8 @@ def create_gui(
     #
     # Visualization settings
     #
-    with tab_group.add_tab("Visualize", viser.Icon.EYE):
+    # commented out: Visualize tab hidden; elements kept (hidden) to preserve functionality
+    with client.gui.add_folder("Visualize", visible=False):
         with client.gui.add_folder("Playback", expand_by_default=True):
             gui_model_fps = client.gui.add_number("Model FPS", initial_value=model_fps, disabled=True)
             gui_playback_speed_buttons = client.gui.add_button_group(
@@ -3186,8 +3187,9 @@ def create_gui(
 
     # Instructions tab
     #
-    with tab_group.add_tab("Instructions", viser.Icon.INFO_CIRCLE):
-        client.gui.add_markdown(DEMO_UI_INSTRUCTIONS_TAB_MD)
+    # commented out: Instructions tab not needed
+    # with tab_group.add_tab("Instructions", viser.Icon.INFO_CIRCLE):
+    #     client.gui.add_markdown(DEMO_UI_INSTRUCTIONS_TAB_MD)
 
     #
     # Keyboard events

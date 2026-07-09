@@ -9,6 +9,8 @@ DEMO_ASSETS_ROOT = ASSETS_ROOT / "demo"
 DEMO_EXAMPLES_ROOT = DEMO_ASSETS_ROOT / "examples"
 SKELETONS_ROOT = ASSETS_ROOT / "skeletons"
 SOMA_ASSETS_ROOT = ASSETS_ROOT / "SOMA"
+# Repo-level images directory (holds the PragyaVLA header logo, etc.)
+IMAGES_ROOT = PACKAGE_ROOT.parent / "images"
 
 
 def skeleton_asset_path(*parts: str) -> Path:

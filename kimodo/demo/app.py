@@ -12,7 +12,7 @@ import numpy as np
 import torch
 
 import viser
-from kimodo.assets import DEMO_ASSETS_ROOT
+from kimodo.assets import IMAGES_ROOT
 from kimodo.model.load_model import load_model
 from kimodo.model.placeholder import PlaceholderModel
 from kimodo.model.registry import resolve_model_name
@@ -668,18 +668,23 @@ class Demo:
                 href="https://github.com/nv-tlabs/kimodo",
             ),
         )
-        # Load PragyaVLA logo (place pragyavla_logo.png in kimodo/assets/demo/)
-        logo_path = DEMO_ASSETS_ROOT / "pragyavla_logo.png"
+        # Load PragyaVLA logo from the repo-level images directory (images/pragyavla_logo.jpeg)
+        logo_path = IMAGES_ROOT / "pragyavla_logo.jpeg"
         image = None
         if logo_path.exists():
             logo_b64 = base64.standard_b64encode(logo_path.read_bytes()).decode("ascii")
             image = TitlebarImage(
-                image_url_light=f"data:image/png;base64,{logo_b64}",
-                image_url_dark=f"data:image/png;base64,{logo_b64}",
+                image_url_light=f"data:image/jpeg;base64,{logo_b64}",
+                image_url_dark=f"data:image/jpeg;base64,{logo_b64}",
                 image_alt="PragyaVLA",
                 href="https://huggingface.co/spaces/mrdetective/PragyaVLA",
             )
-        titlebar_theme = TitlebarConfig(buttons=buttons, image=image, title_text="PragyaVLA")
+        # Show the logo image instead of the "PragyaVLA" title text when the image is available.
+        titlebar_theme = TitlebarConfig(
+            buttons=buttons,
+            image=image,
+            title_text=None if image is not None else "PragyaVLA",
+        )
         client.gui.set_panel_label("PragyaVLA")
         client.gui.configure_theme(
             titlebar_content=titlebar_theme,
