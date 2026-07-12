@@ -1,5 +1,5 @@
 ---
-title: PragyaVLA
+title: KalariSena
 emoji: 🏃
 colorFrom: blue
 colorTo: purple
@@ -10,7 +10,9 @@ pinned: false
 license: apache-2.0
 ---
 
-# PragyaVLA — Multilingual text-to-motion for Indic languages
+# KalariSena — Multilingual text-to-motion for Indic languages
+
+![KalariSena](kimodo/assets/images/kalarisena_banner.jpeg)
 
 Interactive 3D motion generation demo built on the [Kimodo](https://github.com/nv-tlabs/kimodo) codebase (Apache-2.0).
 

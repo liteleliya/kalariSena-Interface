@@ -79,7 +79,7 @@ class Demo:
         self.server = viser.ViserServer(
             host=SERVER_NAME,
             port=SERVER_PORT,
-            label="PragyaVLA",
+            label="KalariSena",
             enable_camera_keyboard_controls=False,  # don't move the camera with the arrow keys
         )
         self.server.scene.world_axes.visible = False  # used for debugging
@@ -668,24 +668,24 @@ class Demo:
                 href="https://github.com/nv-tlabs/kimodo",
             ),
         )
-        # Load PragyaVLA logo from the repo-level images directory (images/pragyavla_logo.jpeg)
-        logo_path = IMAGES_ROOT / "pragyavla_logo.jpeg"
+        # Load KalariSena logo from the repo-level images directory (images/kalarisena_logo.png)
+        logo_path = IMAGES_ROOT / "kalarisena_logo.png"
         image = None
         if logo_path.exists():
             logo_b64 = base64.standard_b64encode(logo_path.read_bytes()).decode("ascii")
             image = TitlebarImage(
-                image_url_light=f"data:image/jpeg;base64,{logo_b64}",
-                image_url_dark=f"data:image/jpeg;base64,{logo_b64}",
-                image_alt="PragyaVLA",
-                href="https://huggingface.co/spaces/mrdetective/PragyaVLA",
+                image_url_light=f"data:image/png;base64,{logo_b64}",
+                image_url_dark=f"data:image/png;base64,{logo_b64}",
+                image_alt="KalariSena",
+                href="https://huggingface.co/spaces/mrdetective/KalariSena",
             )
-        # Show the logo image instead of the "PragyaVLA" title text when the image is available.
+        # Show the logo image instead of the "KalariSena" title text when the image is available.
         titlebar_theme = TitlebarConfig(
             buttons=buttons,
             image=image,
-            title_text=None if image is not None else "PragyaVLA",
+            title_text=None if image is not None else "KalariSena",
         )
-        client.gui.set_panel_label("PragyaVLA")
+        client.gui.set_panel_label("KalariSena")
         client.gui.configure_theme(
             titlebar_content=titlebar_theme,
             control_layout="floating",  # "floating",  # ['floating', 'collapsible', 'fixed']

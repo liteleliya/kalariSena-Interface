@@ -236,7 +236,7 @@ def create_gui(
             )
             gui_version_selector.visible = False  # commented out: not needed
             gui_model_display = client.gui.add_markdown(
-                content="**Model:** PragyaVLA",
+                content="**Model:** KalariSena",
             )
             gui_load_model_button = client.gui.add_button(
                 "Load model",
@@ -276,7 +276,7 @@ def create_gui(
                         info.display_name if info.display_name in self._version.options else self._version.options[0]
                     )
                     self._version.visible = len(models) > 1
-                    self._display.content = "**Model:** PragyaVLA"
+                    self._display.content = "**Model:** KalariSena"
 
             gui_model_selector = ModelSelectorHandle()
 
@@ -1802,7 +1802,7 @@ def create_gui(
             gui_version_selector.options = [m.display_name for m in models]
             gui_version_selector.value = models[0].display_name
             gui_version_selector.visible = len(models) > 1
-            gui_model_display.content = "**Model:** PragyaVLA"
+            gui_model_display.content = "**Model:** KalariSena"
 
         def _update_visibility_for_loaded_model(loaded_model_name: str) -> None:
             """Update model-specific controls from the currently loaded model only."""
@@ -1883,7 +1883,7 @@ def create_gui(
                 return
             info = get_model_info(gui_model_selector.value)
             if info is not None:
-                gui_model_display.content = "**Model:** PragyaVLA"
+                gui_model_display.content = "**Model:** KalariSena"
 
         @gui_use_soma_layer_checkbox.on_update
         def _(event: viser.GuiEvent) -> None:
